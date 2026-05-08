@@ -1,0 +1,41 @@
+{
+  "description": "Challenging questions that test system limitations",
+  "test_cases": [
+    {
+      "id": 1,
+      "question": "What was the economic impact of WWII on post-war Japan's GDP compared to 1939 levels?",
+      "type": "DIFFICULT",
+      "expected_failure": "RAG retrieval insufficient - document lacks detailed economic statistics",
+      "manual_answer": "Japan's post-war economy was devastated, with GDP significantly below 1939 levels, but specific percentages would require additional economic data not in the historical document.",
+      "failure_analysis": {
+        "rag_limitation": "Document focuses on military/political events, lacks detailed economic data",
+        "tool_limitation": "Would need access to historical economic databases",
+        "suggested_improvement": "Expand document set to include economic histories"
+      }
+    },
+    {
+      "id": 2,
+      "question": "How did the strategic bombing campaign affect German civilian morale in specific cities like Hamburg versus Dresden?",
+      "type": "DIFFICULT",
+      "expected_failure": "RAG retrieval too general - lacks city-specific morale data",
+      "manual_answer": "Both cities suffered devastating bombing, but specific comparative morale studies would require specialized psychological/sociological sources not in the general historical document.",
+      "failure_analysis": {
+        "rag_limitation": "Document provides general bombing information but lacks detailed city-by-city morale analysis",
+        "specificity_issue": "Query requires very specific comparative data",
+        "suggested_improvement": "Add specialized sources on civilian experiences and psychological studies"
+      }
+    },
+    {
+      "id": 3,
+      "question": "Calculate the percentage of Jewish population killed in each occupied European country during the Holocaust",
+      "type": "DIFFICULT",
+      "expected_failure": "Requires both detailed demographic data and complex calculations not available in the document",
+      "manual_answer": "Holocaust statistics varied by country (Poland ~90%, Netherlands ~75%, France ~25%, etc.) but exact calculations require specialized demographic sources.",
+      "failure_analysis": {
+        "data_limitation": "Document lacks country-specific demographic breakdowns",
+        "calculation_complexity": "Requires pre-war population data by country",
+        "suggested_improvement": "Integrate Holocaust databases and demographic tools"
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+# WWII QA System Requirements - Gemini Version
+
+# Core dependencies
+gradio>=4.0.0
+google-generativeai>=0.3.0  # Google Gemini API
+PyYAML>=6.0
+numpy>=1.21.0
+
+# Document processing (simple PDF reading)
+PyPDF2>=3.0.0
+
+# Local embeddings (like in your tutorials) 
+sentence-transformers>=2.2.0
+
+# Vector storage (simple in-memory)
+chromadb>=0.4.0
+
+# Basic tools
+requests>=2.28.0
+
+# Optional 
+python-dotenv>=0.19.0

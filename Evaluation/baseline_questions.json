@@ -1,0 +1,92 @@
+{
+  "description": "Baseline questions for WWII QA system evaluation",
+  "test_cases": [
+    {
+      "id": 1,
+      "question": "When did World War II begin?",
+      "type": "RAG_ONLY",
+      "expected_answer": "World War II began on September 1, 1939, when Germany invaded Poland at 4:45 AM.",
+      "expected_citations": [
+        "Document chunk covering September 1, 1939 invasion"
+      ],
+      "manual_verification": {
+        "correct_date": "September 1, 1939",
+        "correct_event": "German invasion of Poland",
+        "source_location": "Origins and Outbreak of War section"
+      }
+    },
+    {
+      "id": 2,
+      "question": "How long did the Battle of Stalingrad last in days?",
+      "type": "RAG_AND_TOOLS",
+      "expected_answer": "The Battle of Stalingrad lasted 163 days, from August 23, 1942 to February 2, 1943.",
+      "expected_citations": [
+        "Document chunk covering Battle of Stalingrad dates"
+      ],
+      "expected_tool_use": "calculator for date duration",
+      "manual_verification": {
+        "start_date": "August 23, 1942",
+        "end_date": "February 2, 1943",
+        "duration_days": 163,
+        "calculation": "(Feb 2, 1943) - (Aug 23, 1942) = 163 days"
+      }
+    },
+    {
+      "id": 3,
+      "question": "Calculate the time between Pearl Harbor attack and D-Day landings",
+      "type": "TOOL_ONLY",
+      "expected_answer": "904 days between December 7, 1941 (Pearl Harbor) and June 6, 1944 (D-Day)",
+      "expected_tool_use": "calculator for date calculation",
+      "manual_verification": {
+        "pearl_harbor_date": "December 7, 1941",
+        "d_day_date": "June 6, 1944",
+        "duration_days": 912,
+        "calculation": "(June 6, 1944) - (December 7, 1941) = 912 days"
+      }
+    },
+    {
+      "id": 4,
+      "question": "What was Operation Barbarossa?",
+      "type": "RAG_ONLY",
+      "expected_answer": "Operation Barbarossa was the German invasion of the Soviet Union beginning June 22, 1941, the largest military invasion in history with 3.8 million Axis troops.",
+      "expected_citations": [
+        "Document chunk covering Operation Barbarossa"
+      ],
+      "manual_verification": {
+        "operation_name": "Operation Barbarossa",
+        "date": "June 22, 1941",
+        "description": "German invasion of Soviet Union",
+        "scale": "3.8 million troops"
+      }
+    },
+    {
+      "id": 5,
+      "question": "Who were the main Allied leaders and what countries did they lead?",
+      "type": "RAG_ONLY",
+      "expected_answer": "Main Allied leaders: Winston Churchill (UK), Franklin D. Roosevelt (USA), Joseph Stalin (USSR), Charles de Gaulle (Free France)",
+      "expected_citations": [
+        "Document chunks covering Allied leadership"
+      ],
+      "manual_verification": {
+        "churchill": "British Prime Minister",
+        "roosevelt": "US President",
+        "stalin": "Soviet leader",
+        "de_gaulle": "Free French leader"
+      }
+    },
+    {
+      "id": 6,
+      "question": "What were the casualty figures for the Battle of Stalingrad?",
+      "type": "RAG_ONLY",
+      "expected_answer": "The Battle of Stalingrad cost the Axis 850,000 casualties, while Soviet casualties were also extremely high in one of the bloodiest battles in history.",
+      "expected_citations": [
+        "Document chunk covering Stalingrad casualties"
+      ],
+      "manual_verification": {
+        "axis_casualties": "850,000",
+        "soviet_casualties": "High but not specified exactly",
+        "significance": "One of bloodiest battles in history"
+      }
+    }
+  ]
+}

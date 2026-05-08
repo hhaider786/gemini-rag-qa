@@ -1,0 +1,38 @@
+# Configuration file for WWII QA System - Gemini Version
+# Copy this file to config.yml and fill in your own values.
+# NEVER commit config.yml to version control.
+
+system:
+  name: "World War II Historical QA System"
+  version: "1.0.0"
+  description: "A comprehensive QA system for WWII historical information using RAG and tool calling with Google Gemini"
+
+llm:
+  provider: "gemini"
+  model_name: "gemini-2.0-flash-exp"
+  api_key: "YOUR_GEMINI_API_KEY_HERE"   # Get from: https://makersuite.google.com/app/apikey
+  temperature: 0.3
+  max_tokens: 1000
+
+rag:
+  chunk_size: 500
+  chunk_overlap: 50
+  embedding_model: "all-MiniLM-L6-v2"
+  top_k: 3
+  similarity_threshold: 0.6
+
+tools:
+  calculator:
+    enabled: true
+    description: "Calculate dates, durations, casualties, and other numerical operations"
+
+gradio:
+  interface_type: "chat"
+  title: "WWII Historical QA Assistant (Powered by Gemini)"
+  description: "Ask questions about World War II history using Google Gemini AI."
+  theme: "default"
+
+routing:
+  use_intelligent_routing: true
+  routing_model: "gemini-2.0-flash-exp"
+  routing_temperature: 0.1
